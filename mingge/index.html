@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f3ef" />
+<title>命格簿 · 修真界 | 文字修仙 RPG</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 修仙风落地介绍页 -->
+<section id="landing">
+  <div class="land-inner">
+    <div class="land-hero">
+      <div class="land-kicker">九霄大陆 · 入世告示</div>
+      <h1 class="land-title">命格簿 · 修真界</h1>
+      <p class="land-sub">凡人修仙，逆天改命。</p>
+      <p class="land-desc">灵渊余烬未熄，道籍卷今夜重开。登记道籍，拜入九霄神庭外修；冥想积修为、地图逢奇遇、回合斗法夺机缘；亦可辟洞府、结道侣、逛坊市、入宗门，沿境界徐徐证道。</p>
+      <div class="land-cta">
+        <button id="landEnter" class="btn-gold lg">登记道籍 · 进入修真界</button>
+      </div>
+      <div id="landInvite" class="land-invite hidden"></div>
+    </div>
+
+    <div class="land-world">
+      <h2>九霄大陆</h2>
+      <p>承仙界中央五行灵脉碎片，灵气均衡，人族大本营。修仙体系最完善，亦是当前舞台。大陆意志以天道制约护人族，形成屏障、压制顶尖修为过快增长。郡域：<b>青云 · 沧海 · 北荒 · 九霄城</b>。</p>
+      <p class="land-quote">「先在青云立身，再往北荒破境。待道籍有名，终有一日可叩九霄真仙门。」</p>
+    </div>
+
+    <div class="land-feats">
+      <div class="land-feat" data-go="fate"><b>命格推演</b><span>生日测灵根 · 四象码 · 灵根卡</span></div>
+      <div class="land-feat" data-go="story"><b>修真剧情</b><span>专属飞升传说 · 16 章地图</span></div>
+      <div class="land-feat" data-go="cult"><b>修炼斗法</b><span>吐纳破境 · 五行斗妖兽</span></div>
+      <div class="land-feat" data-go="cult" data-sub="cave"><b>洞府灵田</b><span>辟洞府 · 种灵草 · 养灵脉</span></div>
+      <div class="land-feat" data-go="cult" data-sub="sect"><b>宗门师徒</b><span>拜宗门 · 积贡献 · 觅仙师</span></div>
+      <div class="land-feat" data-go="market"><b>坊市拍卖</b><span>灵石流通 · 买卖灵材法器</span></div>
+      <div class="land-feat" data-go="cult" data-sub="mate"><b>道侣同修</b><span>结道侣 · 双修互益</span></div>
+      <div class="land-feat" data-go="cult" data-sub="pet"><b>灵宠铭文</b><span>收灵宠 · 铭文铸灵</span></div>
+      <div class="land-feat" data-go="chat"><b>世界论道</b><span>与道友论道 · 观世间百态</span></div>
+    </div>
+
+    <div class="land-rules">
+      <h3>山门告示</h3>
+      <p>【内测】60 天未登录将原地坐化（清空本机数据）。</p>
+      <p>可玩：命格推演、修炼突破、探索斗法、洞府灵田、道侣、坊市、宗门师徒、灵宠铭文、世界论道。</p>
+      <p>舞台：九霄大陆（青云 / 沧海 / 北荒 / 九霄城）。</p>
+      <p class="land-note">本作纯前端单机模拟，数据仅存本机浏览器，无服务器、无跨玩家互动；灵宠 / 坊市 / 宗门 / 道侣皆为单机模拟体验，公平无坑。</p>
+    </div>
+
+    <div class="land-share">
+      <div class="field-label">你的引荐帖（分享得道友）</div>
+      <p class="hint">把下面链接发到群里，有缘人点开即入道。纯前端无法跨设备追踪，但可凭此彰显你的道号。</p>
+      <div class="share-row">
+        <input id="landShareLink" class="j-input" readonly />
+        <button id="landCopy" class="btn-primary sm">复制</button>
+      </div>
+    </div>
+    <button id="landLater" class="land-later">暂不登记，先进去看看 →</button>
+  </div>
+</section>
+
+<div id="app">
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">命格簿</div>
+    <div class="brand-sub">生辰 · 灵根 · 修真命数</div>
+    <div class="stone-bar" id="stoneBar">灵石 0</div>
+  </header>
+
+  <!-- 命格页 -->
+  <section class="page" id="page-fate">
+    <div class="card-panel">
+      <div class="field-label">输入你的公历生日</div>
+      <div class="sex-row">
+        <span class="sex-label">道修性别</span>
+        <span class="sex-btn active" data-sex="男">男修</span>
+        <span class="sex-btn" data-sex="女">女修</span>
+      </div>
+      <div class="input-row">
+        <input type="date" id="birth" />
+        <button id="go" class="btn-primary">推演命格</button>
+      </div>
+      <div class="input-row hour-row">
+        <label class="hour-label" for="hour">出生时辰（选填，凑齐四柱）</label>
+        <select id="hour" class="hour-select">
+          <option value="">不填（仅排三柱）</option>
+          <option value="0">子时 23:00–01:00</option>
+          <option value="1">丑时 01:00–03:00</option>
+          <option value="2">寅时 03:00–05:00</option>
+          <option value="3">卯时 05:00–07:00</option>
+          <option value="4">辰时 07:00–09:00</option>
+          <option value="5">巳时 09:00–11:00</option>
+          <option value="6">午时 11:00–13:00</option>
+          <option value="7">未时 13:00–15:00</option>
+          <option value="8">申时 15:00–17:00</option>
+          <option value="9">酉时 17:00–19:00</option>
+          <option value="10">戌时 19:00–21:00</option>
+          <option value="11">亥时 21:00–23:00</option>
+        </select>
+      </div>
+      <p class="birth-err hidden" id="birthErr"></p>
+      <p class="hint">生肖 / 年干支 / 五行 / 日主为真实历法推算；八字旺衰、喜用神与四轴人格、灵根映射为趣味推演，纯属娱乐。</p>
+    </div>
+
+    <div id="result" class="result hidden">
+      <!-- 概览 -->
+      <div class="hero">
+        <div class="beast" id="beast">—</div>
+        <div class="hero-txt">
+          <div class="title-cn" id="titleCn">—</div>
+          <div class="type-name" id="typeName">—</div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+      </div>
+
+      <div class="codebox" id="codebox"></div>
+      <div class="meta" id="meta"></div>
+
+      <div class="axes" id="axes"></div>
+
+      <div class="blocks">
+        <div class="block"><h4>天生特质</h4><p id="traits"></p></div>
+        <div class="block"><h4>你的雷区</h4><p id="pits"></p></div>
+        <div class="block"><h4>最佳拍档</h4><p id="match"></p></div>
+      </div>
+
+      <!-- 先天灵根 -->
+      <div class="root-sec">
+        <div class="root-head">⚡ 先天灵根 · 修真映射</div>
+        <div class="root-name" id="rootName">—</div>
+        <div class="meta" id="rootMeta"></div>
+        <div class="root-rows">
+          <div class="block"><h4>灵根品阶</h4><p id="rootPinjie"></p></div>
+          <div class="block"><h4>灵根特质</h4><p id="rootTrait"></p></div>
+          <div class="block"><h4>修行路数</h4><p id="rootRoad"></p></div>
+        </div>
+        <div class="root-fate" id="rootFate"></div>
+      </div>
+
+      <!-- 灵根卡 -->
+      <div class="card-sec">
+        <div class="card-sec-head">你的灵根卡</div>
+        <div class="skin-row" id="skinRow">
+          <span class="skin-btn active" data-skin="zhque">朱雀红</span>
+          <span class="skin-btn" data-skin="qinglong">青龙青</span>
+          <span class="skin-btn" data-skin="shuimo">水墨</span>
+          <span class="skin-btn" data-skin="saibo">赛博国风</span>
+        </div>
+        <canvas id="cardCanvas" width="1080" height="1620"></canvas>
+        <button id="dlCard" class="btn-gold">保存灵根卡（PNG）</button>
+      </div>
+
+      <!-- 八字命盘 -->
+      <div class="bazi-sec">
+        <div class="card-sec-head">你的八字命盘</div>
+        <div id="baziCard" class="bazi-card"></div>
+      </div>
+
+      <details class="logic-box">
+        <summary>推演逻辑（四轴 + 灵根怎么算）</summary>
+        <div class="logic">
+          <p><b>① 阴阳</b>：生肖阴阳。六阳肖（鼠虎龙马猴狗）→ 阳；六阴肖（牛兔蛇羊鸡猪）→ 阴。→ 灵根<b>品阶</b>：阳=天灵根，阴=隐灵根。</p>
+          <p><b>② 虚实</b>：出生月令。3–8 月（木火生发）→ 虚；9–2 月（金水收敛）→ 实。</p>
+          <p><b>③ 刚柔</b>：出生当日「日干」阴阳。阳干（甲丙戊庚壬）→ 刚；阴干（乙丁己辛癸）→ 柔。</p>
+          <p><b>④ 方圆</b>：出生「日」奇偶。奇数 → 方（立规矩）；偶数 → 圆（灵活）。→ 灵根<b>路数</b>：方=道门正传，圆=逍遥散修。</p>
+          <p><b>守护神兽 / 五行灵根</b>：由<b>日主</b>（出生当日天干）五行定 —— 木青龙 / 火朱雀 / 土麒麟 / 金白虎 / 水玄武，对应木火土金水五系<b>灵根</b>。改以日主而非年柱，是八字中以日元为命主，故同年同月不同日者灵根亦异，远比按年更贴个人。</p>
+          <p><b>灵根变体</b>：虚实×刚柔 → 实刚=剑煞、实柔=厚德、虚刚=雷幻、虚柔=玄冥。三者合一即成先天灵根。</p>
+          <p><b>今日灵签</b>：每日灵签以「生日+当日日期」为种子，同日同人同签；摇一签可知今日修真运势宜忌。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+  <!-- 剧情页 -->
+  <section class="page hidden" id="page-story">
+    <div class="card-panel">
+      <div class="field-label">修真界地图</div>
+      <p class="hint">随剧情推进，点亮你走过的修真秘境。当前所在的境地，会以青色高亮。</p>
+      <div id="storyMap" class="story-map"></div>
+    </div>
+    <div class="card-panel">
+      <div class="field-label">修真剧情 · 你的飞升传说</div>
+      <p class="hint">依你的灵根与命格，生成专属修真剧情。点「继续历练」逐章展开，看你能修到几重天。</p>
+      <div id="storyWrap"></div>
+      <button id="storyNext" class="btn-gold">继续历练</button>
+      <button id="storyReset" class="btn-danger hidden">重修（清空进度）</button>
+    </div>
+  </section>
+
+  <!-- 好友 / 道友录 -->
+  <section class="page hidden" id="page-friends">
+    <!-- 今日灵签 -->
+    <div class="card-panel">
+      <div class="field-label">今日灵签 · 修真运势</div>
+      <p class="hint" id="fortuneHint">先去「命格」页输入你的生日，灵签才会应你而生。</p>
+      <div id="fortuneBox" class="fortune-box hidden"></div>
+      <button id="fortuneGo" class="btn-primary">摇今日灵签</button>
+    </div>
+
+    <!-- 添加好友 -->
+    <div class="card-panel">
+      <div class="field-label">道友录 · 添加好友</div>
+      <p class="hint">纯前端单机版：手动添加好友的生日（存本机，不上传）。系统还会按你的生辰送几位「命定道友」。可看好友灵根、与你的五行相性、契合度。</p>
+      <div class="friend-add">
+        <input type="text" id="friendName" class="j-input" placeholder="昵称（可不填）" maxlength="12" />
+        <div class="input-row between">
+          <input type="date" id="friendBirth" />
+          <button id="friendAdd" class="btn-gold sm">添加道友</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 好友列表 -->
+    <div class="card-panel">
+      <div class="field-label">道友 · 命定与相识</div>
+      <div id="friendEmpty" class="j-empty">尚未推演命格。先去「命格」页输入生日，开启你的道友录。</div>
+      <div id="friendList" class="friend-list"></div>
+    </div>
+
+    <!-- 切磋战报 -->
+    <div class="card-panel">
+      <div class="field-label">切磋战报</div>
+      <p class="hint">选一位道友「切磋」，以你当前境界与运使功法模拟一场，仅作战报展示，不影响修炼进度。</p>
+      <div id="friendDuel" class="battle hidden"></div>
+    </div>
+  </section>
+
+
+  <!-- 修炼页 -->
+  <section class="page hidden" id="page-cult">
+    <div class="card-panel" id="cultEmpty">
+      <div class="field-label">修真修炼</div>
+      <p class="hint">先去「命格」页输入你的生日，才能开启修炼之旅、测出你的灵根道途。</p>
+    </div>
+
+    <div id="cultMain" class="hidden">
+      <!-- 状态 -->
+      <div class="card-panel">
+        <div class="field-label">修真修炼 · 你的道途</div>
+      <div class="cult-head">
+        <div class="cult-dao" id="cultDao">—</div>
+        <div class="cult-realm" id="cultRealm">—</div>
+      </div>
+      <div class="cult-root" id="cultRoot">—</div>
+        <div class="cult-grid">
+          <div class="cg"><span>宗门</span><b id="cultSect">—</b></div>
+          <div class="cg"><span>本命法宝</span><b id="cultFabao">—</b></div>
+          <div class="cg"><span>灵兽</span><b id="cultBeast">—</b></div>
+          <div class="cg"><span>战力</span><b id="cultCP">—</b></div>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-top"><span>修为</span><span id="cultXpTxt">—</span></div>
+          <div class="xp-bar"><div class="xp-fill" id="cultXpFill"></div></div>
+        </div>
+        <div class="cult-stat"><span id="cultWin">胜 0</span> · <span id="cultLose">负 0</span> · <span id="cultStreak">连胜 0</span></div>
+      </div>
+
+      <!-- 打坐 -->
+      <div class="card-panel">
+        <div class="field-label">打坐修炼</div>
+        <p class="hint">离线亦能自动吐纳聚气；点「打坐」可瞬间聚一缕灵气。修为聚满即破境。</p>
+        <button id="cultMeditate" class="btn-gold">打坐 · 聚一缕灵气</button>
+      </div>
+
+      <!-- 斗妖兽 -->
+      <div class="card-panel">
+        <div class="field-label">历练 · 斗妖兽</div>
+        <p class="hint">出战五行由你「已习功法」决定——切换功法可改变克制关系与战效。胜则得修为、或拾得灵草；败亦可再战。</p>
+        <button id="cultFight" class="btn-fight">出战 · 寻一妖兽</button>
+        <div id="cultBattle" class="battle hidden"></div>
+      </div>
+
+      <!-- 功法 -->
+      <div class="card-panel">
+        <div id="cultGongfa"></div>
+      </div>
+
+      <!-- 生活技艺 -->
+      <div class="card-panel">
+        <div class="field-label">生活技艺 · 你的天赋所长</div>
+        <p class="hint">非天灵根各有生活天赋。消耗少量修为可炼制增益（丹药回血 / 法器增伤 / 阵盘削敌 / 符箓减伤 / 灵兽加成），备战下一场斗妖兽。</p>
+        <div id="cultLife"></div>
+      </div>
+
+      <!-- 行囊 -->
+      <div class="card-panel">
+        <div class="field-label">行囊 · 所获</div>
+        <div id="cultBag" class="bag"></div>
+        <button id="cultReset" class="btn-danger">重修修炼（清空进度）</button>
+      </div>
+    </div>
+
+    <!-- 修真江湖 · 子导航 -->
+    <div class="rpg-nav" id="rpgNav">
+      <button class="rpg-pill active" data-view="daotu">道途</button>
+      <button class="rpg-pill" data-view="cave">洞府</button>
+      <button class="rpg-pill" data-view="sect">宗门</button>
+      <button class="rpg-pill" data-view="mate">道侣</button>
+      <button class="rpg-pill" data-view="pet">灵宠</button>
+      <button class="rpg-pill" data-view="shen">神庭</button>
+    </div>
+    <div class="rpg-view" id="rpgView-cave"></div>
+    <div class="rpg-view hidden" id="rpgView-sect"></div>
+    <div class="rpg-view hidden" id="rpgView-mate"></div>
+    <div class="rpg-view hidden" id="rpgView-pet"></div>
+    <div class="rpg-view hidden" id="rpgView-shen"></div>
+  </section>
+
+  <!-- 坊市页 -->
+  <section class="page hidden" id="page-market">
+    <div class="card-panel">
+      <div class="field-label">坊市 · 灵石流通</div>
+      <p class="hint">单机模拟坊市：向行商收购灵材法器，亦可摆摊售出所得。价随境界浮动，勤跑坊市方能富甲一方。</p>
+      <div id="marketWrap"></div>
+    </div>
+  </section>
+
+  <!-- 论道页 -->
+  <section class="page hidden" id="page-chat">
+    <div class="card-panel">
+      <div class="field-label">世界 · 论道</div>
+      <p class="hint">单机模拟的修真界茶馆：道友们在此闲谈、论道。你的发言仅存本机；NPC 言论为脚本模拟，权当看个热闹。</p>
+      <div id="chatWrap"></div>
+    </div>
+  </section>
+
+  <!-- 我的页 -->
+  <section class="page hidden" id="page-me">
+    <div class="card-panel">
+      <div class="field-label">我的命格</div>
+      <div id="meSummary" class="me-summary">尚未推演。去「命格」页输入生日，开启你的先天命数。</div>
+    </div>
+    <div class="card-panel">
+      <div class="field-label">关于</div>
+      <p class="about">
+        本「命格簿」将生辰人格（中式 MBTI 四轴）与修真先天灵根合一：输入生日即得四象码、守护神兽、灵根全称与命格点评，并可测双人相性、摇每日灵签。<br>
+        数据仅存于此设备浏览器（localStorage），不上传服务器。<br>
+        <b>纯属文化趣味创作，非命理断言。</b>
+      </p>
+      <button id="clearAll" class="btn-danger">清空本机全部数据</button>
+    </div>
+  </section>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <button class="tab active" data-tab="fate"><span class="ico">☯</span><span>命格</span></button>
+    <button class="tab" data-tab="story"><span class="ico">卷</span><span>剧情</span></button>
+    <button class="tab" data-tab="cult"><span class="ico">⚔</span><span>修炼</span></button>
+    <button class="tab" data-tab="market"><span class="ico">市</span><span>坊市</span></button>
+    <button class="tab" data-tab="chat"><span class="ico">论</span><span>论道</span></button>
+    <button class="tab" data-tab="friends"><span class="ico">结</span><span>好友</span></button>
+    <button class="tab" data-tab="me"><span class="ico">☰</span><span>我的</span></button>
+  </nav>
+
+</div>
+
+<!-- 初始属性分配弹窗 -->
+<div class="modal-mask hidden" id="attrMask">
+  <div class="modal-box">
+    <div class="modal-title">择定道途 · 初始属性</div>
+    <p class="modal-hint">你天生的灵根已定，但修行之路由你亲手铺就。分配 <b id="attrPoints">12</b> 点根骨 / 悟性 / 机缘 / 道心——它们将影响你的修炼速度与机缘。</p>
+    <div class="attr-list" id="attrList"></div>
+    <button class="btn-gold" id="attrConfirm">确认道途</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="rpg.js"></script>
+<div class="toast" id="toast"></div>
+</body>
+</html>

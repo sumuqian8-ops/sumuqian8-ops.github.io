@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0c12" />
+  <title>碎笔集 · 现代诗 · 长短句</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景光晕 -->
+  <div class="aurora" aria-hidden="true"></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand" id="brandName">碎笔集</div>
+    <div class="brand-sub" id="brandSub">现代诗 · 长短句</div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title" id="heroTitle">碎笔集</h1>
+    <p class="hero-sub" id="heroSub">现代诗 · 长短句</p>
+    <p class="hero-intro" id="heroIntro">一些写不长、也不想写长的话。</p>
+    <button class="random-btn" id="randomBtn">✦ 随机读一首</button>
+  </section>
+
+  <!-- 工具栏 -->
+  <section class="toolbar">
+    <div class="search-wrap">
+      <span class="search-ico">⌕</span>
+      <input type="text" id="search" class="search" placeholder="搜一首诗，或一句心动的话…" />
+    </div>
+    <div class="tags" id="tags"></div>
+  </section>
+
+  <!-- 诗墙 -->
+  <main class="wall" id="wall"></main>
+  <p class="empty" id="empty" hidden>没有匹配的诗，换个词试试。</p>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="foot-name" id="footName">碎笔集</div>
+    <p class="foot-about" id="footAbout">一个人的碎笔，慢慢写，慢慢收。</p>
+    <p class="foot-copy" id="footCopy">© 2026 碎笔集</p>
+  </footer>
+
+  <!-- 阅读模态 -->
+  <div class="reader hidden" id="reader" aria-modal="true" role="dialog">
+    <div class="reader-progress"><i id="readerBar"></i></div>
+    <button class="reader-close" id="readerClose" title="关闭 (Esc)">✕</button>
+    <button class="reader-nav prev" id="readerPrev" title="上一首 (←)"><i>‹</i></button>
+    <button class="reader-nav next" id="readerNext" title="下一首 (→)"><i>›</i></button>
+    <div class="reader-inner">
+      <div class="reader-tags" id="readerTags"></div>
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <div class="reader-rule" aria-hidden="true"></div>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-meta" id="readerMeta"></div>
+      <div class="reader-actions">
+        <button class="ghost-btn" id="copyBtn">复制这首诗</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="poems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+:root{
+  --bg:#f4f3ef; --bg2:#ffffff; --ink:#26262b; --muted:#8c8a84;
+  --cinnabar:#c0392b; --gold:#9a7b2e; --qing:#2f8f80; --line:rgba(30,28,24,.12);
+  --text:var(--ink); --jin:var(--gold); --zhuhong:var(--cinnabar);
+  --tab-h:64px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0;}
+body{
+  font-family:"Songti SC","SimSun","宋体",serif; color:var(--ink);
+  background:var(--bg);
+  min-height:100vh;
+}
+#app{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:0 14px calc(var(--tab-h) + 24px);}
+
+/* 顶栏 */
+.topbar{text-align:center; padding:20px 0 14px;}
+.brand{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:38px; letter-spacing:6px; color:var(--ink);}
+.brand-sub{color:var(--muted); font-size:12px; letter-spacing:3px; margin-top:2px;}
+
+/* 面板 */
+.card-panel{background:var(--bg2);
+  border:1px solid var(--line); border-radius:18px; padding:18px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04); margin-bottom:16px;}
+.field-label{font-size:13px; color:var(--qing); letter-spacing:2px; margin-bottom:10px;}
+
+/* 输入 */
+.input-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.input-row.between{justify-content:space-between;}
+input[type=date], input[type=text], textarea{
+  background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px;
+  padding:11px 12px; font-family:inherit; font-size:15px; color-scheme:light; width:100%;
+}
+.j-input{margin-bottom:10px;}
+.j-area{min-height:96px; resize:vertical; line-height:1.6;}
+.hint{color:var(--muted); font-size:12px; line-height:1.6; margin:8px 0 0;}
+.birth-err{color:#ff7a6e; font-size:13px; margin:6px 0 0; font-weight:600;}
+
+/* 按钮 */
+button{font-family:inherit; cursor:pointer; border:none; border-radius:10px;
+  font-size:15px; font-weight:600; letter-spacing:1px; transition:.16s;}
+.btn-primary{color:#fff; background:var(--ink);
+  padding:11px 20px; box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-gold{display:block; width:100%; margin-top:12px; color:#fff;
+  background:var(--ink); padding:13px; letter-spacing:2px;}
+.btn-danger{display:block; width:100%; margin-top:10px; color:var(--cinnabar);
+  background:rgba(192,57,43,.08); border:1px solid rgba(192,57,43,.35); padding:12px;}
+
+/* 结果区 */
+.hidden{display:none !important;}
+.result{margin-top:6px;}
+.hero{display:flex; gap:16px; align-items:center; padding:6px 0 12px;}
+.beast{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:62px; line-height:1;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.5)); flex:0 0 auto;}
+.hero-txt .title-cn{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:26px; color:var(--gold);}
+.hero-txt .type-name{font-size:16px; letter-spacing:1px; margin-top:2px;}
+.hero-txt .verdict{color:var(--muted); font-size:13.5px; margin-top:4px; font-style:italic; line-height:1.5;}
+
+.codebox{display:flex; gap:8px; justify-content:center; margin:10px 0;}
+.seal{width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-size:28px; font-weight:700; border:1.5px solid var(--line);
+  background:radial-gradient(circle at 30% 25%, rgba(0,0,0,.05), rgba(0,0,0,.25));}
+
+.meta{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0;}
+.chip{font-size:12.5px; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.03);}
+.chip b{color:var(--gold); font-weight:600;}
+.dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:middle;}
+
+.axes{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0;}
+.axis{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:rgba(0,0,0,.025);}
+.axis .k{font-size:12px; color:var(--muted);}
+.axis .v{font-size:17px; font-weight:700; margin:3px 0 4px; color:var(--gold);}
+.axis .d{font-size:12.5px; color:var(--ink); opacity:.85; line-height:1.5;}
+
+.blocks{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:6px;}
+.block{border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:rgba(0,0,0,.025);}
+.block h4{margin:0 0 5px; font-size:13px; color:var(--cinnabar); letter-spacing:1px;}
+.block p{margin:0; font-size:12.5px; line-height:1.55; color:var(--ink);}
+
+/* 灵根 */
+.root-sec{margin-top:18px; border:1px solid var(--line); border-radius:16px; padding:16px;
+  background:linear-gradient(180deg, rgba(63,182,168,.07), rgba(0,0,0,.18));}
+.root-head{color:var(--qing); font-size:13px; letter-spacing:2px; text-align:center; margin-bottom:6px;}
+.root-name{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:34px; text-align:center; color:var(--gold); letter-spacing:2px;}
+.root-rows{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px;}
+.root-fate{margin-top:12px; font-size:13px; color:var(--muted); line-height:1.7; border-left:3px solid var(--qing); padding-left:11px;}
+
+/* 卡片 */
+.card-sec{margin-top:18px;}
+.card-sec-head{color:var(--qing); font-size:13px; letter-spacing:2px; text-align:center; margin-bottom:10px;}
+#cardCanvas{width:100%; height:auto; border-radius:14px; display:block;
+  box-shadow:0 4px 16px rgba(0,0,0,.1); border:1px solid var(--line);}
+
+/* 逻辑折叠 */
+.logic-box{margin-top:16px; border-top:1px dashed var(--line); padding-top:12px;}
+summary{cursor:pointer; color:var(--qing); font-size:13px; letter-spacing:1px; outline:none;}
+.logic{font-size:12.5px; color:var(--muted); line-height:1.8; margin-top:8px;}
+.logic b{color:var(--ink);}
+
+
+/* 我的 */
+.me-summary{font-size:14px; line-height:1.7; color:var(--ink);}
+.me-summary .ms-root{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:24px; color:var(--gold); display:block; margin-top:4px;}
+.about{font-size:13px; line-height:1.8; color:var(--muted); margin:0 0 6px;}
+.about b{color:var(--cinnabar);}
+
+/* 底部导航 */
+.tabbar{position:fixed; left:50%; transform:translateX(-50%); bottom:0;
+  width:100%; max-width:720px; height:var(--tab-h);
+  display:flex; background:rgba(255,255,255,.94); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); z-index:50;}
+.tab{flex:1; background:none; border:none; color:var(--muted);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:12px; letter-spacing:1px;}
+.tab .ico{font-size:20px; line-height:1;}
+.tab.active{color:var(--qing);}
+.tab.active .ico{color:var(--qing);}
+
+/* 皮肤选择 */
+.skin-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;}
+.skin-btn{font-size:13px; padding:7px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--muted); background:rgba(0,0,0,.03); cursor:pointer; letter-spacing:1px;}
+.skin-btn.active{color:#1a0e0c; background:linear-gradient(180deg,#f0c14b,var(--gold)); border-color:transparent; font-weight:700;}
+
+/* 配对 */
+.pair-inputs{display:flex; gap:10px; align-items:flex-end; margin:6px 0 12px;}
+.pi{flex:1;}
+.pi-label{font-size:12px; color:var(--qing); letter-spacing:2px; margin-bottom:5px;}
+.vs{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:22px; color:var(--cinnabar); padding-bottom:10px;}
+.pair-result{margin-top:14px; border:1px solid var(--line); border-radius:16px; padding:16px;
+  background:linear-gradient(180deg, rgba(212,175,55,.07), rgba(0,0,0,.18)); text-align:center;}
+.pair-score{font-size:16px; color:var(--ink);}
+.pair-score b{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:46px; color:var(--gold); margin:0 8px;}
+.pair-tier{display:inline-block; font-size:13px; padding:3px 12px; border-radius:999px;
+  background:rgba(224,71,62,.18); color:#ffd9d4; border:1px solid rgba(224,71,62,.5);}
+.pair-roots{display:flex; justify-content:center; gap:18px; margin:14px 0 10px;}
+.pr{display:flex; flex-direction:column; gap:3px;}
+.pr-who{font-size:12px; color:var(--muted);}
+.pr-root{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:20px; color:var(--gold);}
+.pr-beast{font-size:12px; color:var(--qing);}
+.pair-rel{font-size:13px; color:var(--ink); opacity:.9; margin-bottom:8px;}
+.pair-rel b{color:var(--cinnabar);}
+.pair-line{font-size:13.5px; line-height:1.7; color:var(--ink); font-style:italic; margin-bottom:8px;}
+.pair-advice{font-size:13px; color:var(--muted); line-height:1.6;}
+
+/* 灵签 */
+.fortune-box{margin:4px 0 14px; border:1px solid var(--line); border-radius:16px; padding:18px;
+  background:linear-gradient(180deg, rgba(63,182,168,.08), rgba(0,0,0,.18)); text-align:center;}
+.fortune-tier{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:34px; color:var(--gold); letter-spacing:3px;}
+.fortune-poem{font-size:15px; color:var(--ink); line-height:1.8; margin:8px 0; font-style:italic;}
+.fortune-meta{font-size:13px; color:var(--muted); margin-bottom:8px;}
+.fortune-meta b{color:var(--qing);}
+.fortune-yj{font-size:14px; color:var(--ink);}
+.fortune-yj .yi{color:var(--qing);}
+.fortune-yj .ji{color:var(--cinnabar);}
+
+/* 算卦 */
+.btn-primary.sm, .btn-gold.sm{display:inline-block; width:auto; margin-top:0; padding:11px 16px; font-size:14px; letter-spacing:1px;}
+
+/* 剧情 */
+.story-setup{border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px;
+  background:rgba(0,0,0,.025);}
+.ss-row{display:flex; justify-content:space-between; align-items:center; padding:7px 2px;
+  border-bottom:1px dashed var(--line); font-size:14px;}
+.ss-row:last-child{border-bottom:none;}
+.ss-row span{color:var(--muted); letter-spacing:1px;}
+.ss-row b{color:var(--gold); font-weight:600;}
+.story-realm{text-align:center; font-size:15px; color:var(--ink); margin-bottom:14px; letter-spacing:1px;}
+.story-realm b{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:26px; color:var(--cinnabar); margin:0 6px;}
+.sr-sub{font-size:12px; color:var(--muted);}
+.story-log{display:flex; flex-direction:column; gap:12px;}
+.story-break{text-align:center; font-size:13px; color:var(--qing); letter-spacing:1px; padding:6px 0;}
+.story-break b{color:var(--gold);}
+.story-end{text-align:center; font-size:13.5px; color:var(--gold); line-height:1.7; margin-top:14px;
+  padding:12px; border:1px dashed var(--line); border-radius:12px;}
+
+/* 修真界地图 */
+.story-map{margin:4px 0 8px;}
+.map-svg{width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line);}
+.map-label{font-size:11px; fill:rgba(38,38,43,.6); font-family:"KaiTi","STKaiti","楷体","Kaiti SC",serif;}
+.map-label.on{fill:var(--jin);}
+.map-info{display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; font-size:13px; color:var(--muted);}
+.map-cur b{color:var(--qing); font-size:14px;}
+.map-desc{font-size:12.5px; color:var(--muted); line-height:1.6; margin:4px 0 0;}
+
+@media(max-width:420px){ .axes,.blocks,.root-rows{grid-template-columns:1fr;} .beast{font-size:52px;} }
+
+/* ===== 借鉴「碎笔集」的视觉升级 ===== */
+
+/* 卡片入场动画 */
+.rise{opacity:0; transform:translateY(14px); animation:rise .5s ease forwards;}
+@keyframes rise{to{opacity:1; transform:translateY(0);}}
+.card-panel,.result,.story-setup,.j-item,.divine-result,.fortune-box,.pair-result,.about{animation:rise .5s ease both;}
+
+/* 胶囊按钮 + hover 发光 */
+.btn-primary,.btn-gold{border-radius:999px;}
+.btn-primary:hover,.btn-gold:hover{filter:brightness(1.08);}
+
+/* toast 轻提示 */
+.toast{position:fixed; left:50%; bottom:calc(var(--tab-h) + 22px); transform:translateX(-50%) translateY(20px);
+  background:var(--ink); border:1px solid rgba(0,0,0,.1); color:#fff;
+  padding:11px 22px; border-radius:999px; font-size:13px; letter-spacing:1px; z-index:60;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* 性别选择 */
+.sex-row{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.sex-label{font-size:13px; color:var(--muted);}
+.sex-btn{font-size:14px; padding:6px 18px; border-radius:999px; border:1px solid var(--line); color:var(--text); cursor:pointer; user-select:none; transition:.2s;}
+.sex-btn.active{background:linear-gradient(135deg,var(--zhuhong),var(--jin)); color:#1a0e0e; border-color:transparent; font-weight:600;}
+
+/* 灵根生活天赋 */
+.talent{display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px; margin:2px 4px 2px 0; background:rgba(212,175,55,.12); color:var(--jin); border:1px solid rgba(212,175,55,.4);}
+.talent-none{background:rgba(0,0,0,.05); color:var(--muted); border-color:var(--line);}
+
+/* 修炼页灵根 */
+.cult-root{font-size:13px; color:var(--qing); margin:2px 0 12px; letter-spacing:.5px;}
+
+/* 好友 / 道友录 */
+.friend-add{margin-bottom:6px;}
+.friend-add .j-input{margin-bottom:10px;}
+.friend-list{display:flex; flex-direction:column; gap:12px;}
+.friend-card{position:relative; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.03);}
+.friend-card .fc-head{display:flex; align-items:center; gap:8px; font-size:15px; color:var(--text); margin-bottom:4px;}
+.friend-card .fc-tag{font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(176,107,255,.18); color:#c98bff; border:1px solid rgba(176,107,255,.4);}
+.friend-card .fc-root{font-size:13px; color:var(--qing); margin:2px 0;}
+.friend-card .fc-rel{font-size:13px; color:var(--text); opacity:.85;}
+.friend-card .fc-del{position:absolute; top:12px; right:12px; font-size:12px; padding:3px 10px; border-radius:8px; border:1px solid rgba(224,71,62,.5); background:rgba(224,71,62,.1); color:var(--zhuhong); cursor:pointer;}
+.friend-card .fc-actions{display:flex; gap:8px; margin-top:10px; align-items:center;}
+.friend-card .fc-duel{font-size:12px; padding:4px 14px; border-radius:8px; border:1px solid rgba(95,224,207,.5); background:rgba(95,224,207,.1); color:var(--qing); cursor:pointer; font-weight:600;}
+.friend-card .fc-actions .fc-del{position:static; display:inline-block;}
+
+/* 功法面板 */
+.gf-list{display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 10px;}
+.gf-chip{display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:9px 13px; border-radius:12px; border:1px solid var(--line); background:rgba(0,0,0,.03); cursor:pointer; transition:.18s;}
+.gf-chip b{font-size:14px; color:var(--text); font-weight:600;}
+.gf-chip i{font-size:11px; font-style:normal; color:var(--muted); letter-spacing:.5px;}
+.gf-chip.active{border-color:var(--gold); background:rgba(212,175,55,.14); box-shadow:0 0 0 1px rgba(212,175,55,.35) inset;}
+.gf-chip.active b{color:var(--gold);}
+.gf-detail{margin-top:6px; padding:12px 14px; border-radius:12px; border:1px solid rgba(212,175,55,.3); background:rgba(212,175,55,.07); font-size:13px; color:var(--text); line-height:1.7;}
+.gf-detail b{color:var(--gold);}
+.gf-desc{color:var(--muted);}
+
+/* 生活技艺 */
+.life-list{display:flex; flex-direction:column; gap:10px; margin:4px 0 6px;}
+.life-item{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; border-radius:12px; border:1px solid var(--line); background:rgba(0,0,0,.03);}
+.life-item .li-info{display:flex; flex-direction:column; gap:2px;}
+.life-item .li-info b{font-size:15px; color:var(--text);}
+.life-item .li-sub{font-size:11.5px; color:var(--muted);}
+.li-craft{font-size:12px; padding:5px 16px; border-radius:8px; border:1px solid rgba(212,175,55,.5); background:rgba(212,175,55,.12); color:var(--jin); cursor:pointer; font-weight:600; white-space:nowrap;}
+.life-buff{margin-top:8px; padding:9px 12px; border-radius:10px; border:1px dashed rgba(95,224,207,.5); background:rgba(95,224,207,.08); font-size:12.5px; color:var(--qing);}
+
+/* 初始属性分配弹窗 */
+.modal-mask{position:fixed; inset:0; background:rgba(30,28,24,.4); display:flex; align-items:center; justify-content:center; z-index:60; padding:18px; backdrop-filter:blur(2px);}
+.modal-box{width:100%; max-width:380px; background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:20px 18px; box-shadow:0 12px 40px rgba(0,0,0,.18);}
+.modal-title{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:21px; color:var(--gold); text-align:center; letter-spacing:2px; margin-bottom:8px;}
+.modal-hint{font-size:12.5px; color:var(--muted); line-height:1.7; text-align:center; margin-bottom:14px;}
+.modal-hint b{color:var(--qing);}
+.attr-list{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+.attr-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(0,0,0,.025);}
+.attr-info{display:flex; flex-direction:column; gap:2px;}
+.attr-info b{font-size:14.5px; color:var(--ink);}
+.attr-info span{font-size:11px; color:var(--muted); line-height:1.4;}
+.attr-ctrl{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+.attr-ctrl button{width:30px; height:30px; border-radius:9px; border:1px solid rgba(212,175,55,.5); background:rgba(212,175,55,.08); color:var(--gold); font-size:18px; cursor:pointer; line-height:1;}
+.attr-ctrl button:active{transform:scale(.92);}
+.attr-val{font-size:17px; color:var(--ink); min-width:20px; text-align:center;}
+
+/* 修炼页属性概况 + 功法勤修 */
+.cult-attr{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; padding:8px 10px; border:1px dashed rgba(212,175,55,.3); border-radius:12px;}
+.ca-item{font-size:12px; color:var(--muted);}
+.ca-item b{color:var(--jin); font-size:14px; margin-left:3px;}
+.gf-train{margin-top:6px; width:100%; border:1px solid rgba(95,224,207,.5); background:rgba(95,224,207,.1); color:var(--qing); border-radius:9px; padding:6px; font-size:12px; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:6px;}
+.gf-train:active{transform:scale(.98);}
+.gf-cost{font-size:10.5px; opacity:.8; font-style:normal;}
+.gf-lv{display:block; margin-top:6px; font-size:11px; color:var(--muted); text-align:center;}
+.gf-spd{color:var(--qing); font-size:12px;}
+
+/* 地图图例 */
+.map-legend{display:flex; gap:14px; justify-content:center; margin-top:10px; font-size:12px; color:var(--muted);}
+.map-legend span{display:flex; align-items:center; gap:5px;}
+.map-legend .lg{width:10px; height:10px; border-radius:50%; display:inline-block;}
+.map-legend .lg.act{background:#5fe0cf; box-shadow:0 0 6px #5fe0cf;}
+.map-legend .lg.on{background:var(--gold);}
+.map-legend .lg.off{background:rgba(130,130,150,.5);}
+.map-label.act{fill:#5fe0cf; font-weight:bold;}
+.map-label{font-size:10px;}
+
+@media (prefers-reduced-motion: reduce){
+  .aurora::before,.aurora::after,.rise{animation:none;}
+  .rise{opacity:1; transform:none;}
+}
+
+/* ===== 修炼 / 打斗 ===== */
+.cult-head{display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0 14px;}
+.cult-dao{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:24px; color:var(--gold); letter-spacing:3px;}
+.cult-realm{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:34px; color:var(--cinnabar); letter-spacing:2px;}
+.cult-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+.cg{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:rgba(0,0,0,.025);
+  display:flex; justify-content:space-between; align-items:center; font-size:13.5px;}
+.cg span{color:var(--muted); letter-spacing:1px;}
+.cg b{color:var(--gold); font-weight:600; text-align:right;}
+.xp-wrap{margin:6px 0 12px;}
+.xp-top{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px;}
+.xp-top span:last-child{color:var(--qing); letter-spacing:1px;}
+.xp-bar{height:14px; border-radius:999px; background:rgba(0,0,0,.05); border:1px solid var(--line); overflow:hidden;}
+.xp-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--qing),var(--gold)); transition:width .35s ease;}
+.cult-stat{text-align:center; font-size:13px; color:var(--ink); opacity:.85;}
+.cult-stat span{margin:0 4px;}
+
+.btn-fight{display:block; width:100%; margin-top:12px; color:#fff;
+  background:linear-gradient(180deg,#ff6a5f,var(--cinnabar)); padding:13px; letter-spacing:2px; font-weight:600;
+  font-family:inherit; cursor:pointer; border:none; border-radius:999px; box-shadow:0 6px 18px rgba(224,71,62,.3);}
+.btn-fight:hover{filter:brightness(1.06); box-shadow:0 0 22px rgba(224,71,62,.4);}
+.btn-fight:disabled{opacity:.6; cursor:default; filter:none; box-shadow:none;}
+
+.battle{margin-top:14px; border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(0,0,0,.03);}
+.battle-mon{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+.bm-info .bm-name{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:23px; color:var(--cinnabar);}
+.bm-info .bm-elem{font-size:12px; color:var(--muted); margin-top:2px;}
+.bm-rel{font-size:12.5px; padding:5px 12px; border-radius:999px; border:1px solid var(--line); white-space:nowrap;}
+.bm-rel.good{color:var(--qing); background:rgba(63,182,168,.12);}
+.bm-rel.bad{color:var(--cinnabar); background:rgba(224,71,62,.14);}
+.bm-rel.neutral{color:var(--gold); background:rgba(212,175,55,.12);}
+.battle-log{font-size:13px; line-height:1.7; max-height:210px; overflow:auto; padding-right:4px;}
+.battle-log .bl{padding:3px 0; border-bottom:1px dashed rgba(212,175,55,.1); color:var(--ink);}
+.battle-log .bl b{color:var(--gold);}
+.battle-log .bl.m b{color:var(--cinnabar);}
+.battle-result{text-align:center; font-size:18px; margin-top:12px; font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; letter-spacing:1px; line-height:1.6;}
+.battle-result.win{color:var(--gold);}
+.battle-result.lose{color:var(--cinnabar);}
+
+.bag{display:flex; flex-wrap:wrap; gap:8px; min-height:24px; margin-bottom:6px;}
+.bag-item{font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(63,182,168,.08); color:var(--qing);}
+
+/* ===== 顶栏 · 灵石 ===== */
+.topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.stone-bar{margin-left:auto; font-size:13px; padding:4px 12px; border-radius:999px;
+  border:1px solid var(--gold); color:var(--gold); background:rgba(212,175,55,.1); letter-spacing:1px; white-space:nowrap;}
+
+/* ===== 底部导航可横滑 ===== */
+.tabbar{overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+.tabbar::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;}
+
+/* ===== 落地介绍页 ===== */
+#landing{position:fixed; inset:0; z-index:100; overflow-y:auto; background:var(--bg);
+  padding:0 0 40px;}
+.land-inner{max-width:760px; margin:0 auto; padding:0 18px;}
+.land-hero{text-align:center; padding:54px 0 30px;}
+.land-kicker{display:inline-block; font-size:13px; letter-spacing:6px; color:var(--qing); border:1px solid rgba(95,224,207,.4); border-radius:999px; padding:5px 16px; margin-bottom:18px;}
+.land-title{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:46px; color:var(--ink); letter-spacing:4px; margin:0 0 10px;}
+.land-sub{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:24px; color:var(--cinnabar); letter-spacing:3px; margin:0 0 16px;}
+.land-desc{color:var(--ink); opacity:.86; font-size:15px; line-height:1.9; max-width:600px; margin:0 auto 24px;}
+.land-cta{margin-bottom:14px;}
+.btn-gold.lg{font-size:17px; padding:15px 34px; letter-spacing:3px;}
+.land-invite{margin:0 auto 8px; max-width:520px; font-size:13.5px; color:var(--qing); background:rgba(95,224,207,.1); border:1px solid rgba(95,224,207,.3); border-radius:12px; padding:10px 14px;}
+.land-world{padding:22px 0; border-top:1px solid var(--line);}
+.land-world h2{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:26px; color:var(--gold); letter-spacing:2px; margin:0 0 12px; text-align:center;}
+.land-world p{color:var(--ink); opacity:.85; font-size:14.5px; line-height:1.9;}
+.land-world b{color:var(--qing);}
+.land-quote{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; color:var(--gold); text-align:center; opacity:.9; margin-top:12px;}
+.land-feats{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:24px 0; border-top:1px solid var(--line);}
+.land-feat{border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(0,0,0,.025); cursor:pointer; transition:.2s;}
+.land-feat:hover{border-color:var(--qing); box-shadow:0 4px 14px rgba(0,0,0,.06); transform:translateY(-2px);}
+.land-feat b{display:block; font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:19px; color:var(--gold); margin-bottom:6px; letter-spacing:1px;}
+.land-feat span{font-size:13px; color:var(--muted); line-height:1.6;}
+.land-rules{padding:22px 0; border-top:1px solid var(--line);}
+.land-rules h3{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:22px; color:var(--cinnabar); letter-spacing:2px; margin:0 0 12px;}
+.land-rules p{color:var(--ink); opacity:.82; font-size:13.5px; line-height:1.9; margin:6px 0;}
+.land-note{color:var(--muted); font-size:12.5px; border-left:2px solid var(--qing); padding-left:10px;}
+.land-share{padding:22px 0 0; border-top:1px solid var(--line);}
+.share-row{display:flex; gap:8px; margin-top:8px;}
+.share-row .j-input{flex:1; min-width:0;}
+.land-later{display:block; width:100%; margin-top:24px; background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; letter-spacing:1px; text-decoration:underline;}
+
+/* ===== 修炼子导航 ===== */
+.rpg-nav{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+.rpg-nav::-webkit-scrollbar{display:none;}
+.rpg-pill{flex:0 0 auto; font-family:inherit; font-size:13px; padding:7px 14px; border-radius:999px; border:1px solid var(--line);
+  background:rgba(0,0,0,.025); color:var(--muted); cursor:pointer; letter-spacing:1px; transition:.18s;}
+.rpg-pill.active{color:var(--gold); border-color:var(--gold); background:rgba(212,175,55,.1);}
+.rpg-view{margin-top:4px;}
+
+/* ===== 通用模块卡 ===== */
+.shen-row{display:flex; justify-content:space-between; align-items:center; padding:10px 0; font-size:14px;}
+.shen-row b{color:var(--gold);}
+.bonus-list .bl-row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed rgba(212,175,55,.14); font-size:13.5px;}
+.bonus-list .bl-row span{color:var(--muted);}
+.bonus-list .bl-row b{color:var(--qing);}
+
+/* 洞府 */
+.plot-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:8px;}
+.plot{border:1px solid var(--line); border-radius:12px; padding:12px; background:rgba(0,0,0,.025); display:flex; flex-direction:column; gap:8px; min-height:120px;}
+.plot-no{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; color:var(--gold); font-size:15px;}
+.plot-seed{width:100%; font-family:inherit; font-size:13px; padding:6px; border-radius:8px; background:rgba(0,0,0,.3); color:var(--ink); border:1px solid var(--line);}
+.plot-info{font-size:12px; color:var(--muted);}
+.plot.empty{justify-content:center;}
+
+/* 宗门 */
+.sect-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;}
+.sect-card{border:1px solid var(--line); border-radius:12px; padding:12px; background:rgba(0,0,0,.025); display:flex; flex-direction:column; gap:6px;}
+.sect-card.joined{border-color:var(--gold); background:rgba(212,175,55,.08);}
+.sect-card b{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:18px; color:var(--gold);}
+.sect-card span{font-size:12.5px; color:var(--muted); line-height:1.6;}
+.sect-bonus{font-style:normal; font-size:12px; color:var(--qing);}
+.sect-on{font-size:12px; color:var(--qing); text-align:center;}
+.sect-ex{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+
+/* 道侣 / 灵宠 */
+.mate-grid,.pet-grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:8px;}
+.mate-card,.pet-card{border:1px solid var(--line); border-radius:12px; padding:12px; background:rgba(0,0,0,.025); display:flex; flex-direction:column; gap:6px;}
+.mate-card b,.pet-card b{font-family:"KaiTi","STKaiti","楷体","Kaiti SC",cursive; font-size:18px; color:var(--gold);}
+.mate-card span,.pet-card span{font-size:12.5px; color:var(--muted); line-height:1.6;}
+.mate-card i,.pet-card i{font-style:normal; font-size:12px; color:var(--qing);}
+.mate-bond{font-size:14px; padding:10px 0;}
+.mate-bond b{color:var(--gold);}
+.pet-grow{font-size:14px; padding:6px 0;}
+.pet-grow b{color:var(--qing);}
+.ins-list{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;}
+.ins-chip{font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--qing); color:var(--qing); background:rgba(63,182,168,.08);}
+.ins-shop{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+
+/* 坊市 */
+.mk-list{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+.mk-item{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:rgba(0,0,0,.025);}
+.mk-item b{flex:1; font-size:14px; color:var(--ink);}
+.mk-item span{font-size:12.5px; color:var(--gold); white-space:nowrap;}
+
+/* 论道聊天 */
+.chat-box{max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(0,0,0,.22); margin-bottom:10px;}
+.chat-line{display:flex; flex-direction:column; gap:2px; max-width:85%;}
+.chat-line.me{align-self:flex-end; align-items:flex-end;}
+.chat-who{font-size:11px; color:var(--muted);}
+.chat-txt{font-size:14px; line-height:1.6; padding:8px 12px; border-radius:12px; background:rgba(0,0,0,.05); border:1px solid var(--line); color:var(--ink);}
+.chat-line.me .chat-txt{background:rgba(95,224,207,.14); border-color:rgba(95,224,207,.35); color:var(--qing);}
+.chat-input{display:flex; gap:8px; margin-bottom:8px;}
+.chat-input .j-input{flex:1; min-width:0;}
+
+@media(max-width:420px){ .land-title{font-size:38px;} .land-feats{grid-template-columns:1fr;} .plot-grid{grid-template-columns:1fr 1fr;} .sect-grid{grid-template-columns:1fr;} }
+
+/* ===== 时辰选择 ===== */
+.hour-row{margin-top:10px;}
+.hour-label{font-size:12px; color:var(--muted); width:100%; letter-spacing:.5px;}
+.hour-select{flex:1; min-width:0; background:var(--bg2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:14px;}
+
+/* ===== 八字命盘卡 ===== */
+.bazi-sec{margin-top:18px;}
+.bazi-card{
+  position:relative; border-radius:18px; overflow:hidden; padding:18px 16px 16px;
+  background-size:cover; background-position:center; min-height:560px;
+  color:#f3efe6; box-shadow:0 14px 40px rgba(20,18,28,.28); isolation:isolate;
+}
+.bz-head{text-align:center; margin-bottom:12px;}
+.bz-title{font-family:"KaiTi","STKaiti","楷体",cursive; font-size:30px; letter-spacing:4px; color:#f6f1e6; text-shadow:0 2px 12px rgba(0,0,0,.5);}
+.bz-sub{font-size:12.5px; color:#d8cdb2; margin-top:2px; letter-spacing:.5px;}
+.bz-zhu{display:flex; justify-content:space-around; gap:6px; margin:6px 0 14px; text-align:center;}
+.pil-lab{font-size:11px; color:#c9bb98;}
+.pil-zhu{font-family:"KaiTi","STKaiti","楷体",cursive; font-size:30px; letter-spacing:2px; color:#f6f1e6; text-shadow:0 2px 10px rgba(0,0,0,.55); margin-top:2px;}
+.pil-wx{font-size:12px; margin-top:1px;}
+.bz-wx{display:flex; flex-direction:column; gap:6px; margin:6px 0 12px; padding:0 4px;}
+.wx-row{display:flex; align-items:center; gap:8px; font-size:13px;}
+.wx-name{width:18px; font-weight:700;}
+.wx-track{flex:1; height:9px; border-radius:6px; background:rgba(255,255,255,.16); overflow:hidden;}
+.wx-fill{display:block; height:100%; border-radius:6px;}
+.wx-num{width:16px; text-align:right; color:#e7e0d2; font-size:12px;}
+.bz-line{display:flex; align-items:center; justify-content:center; gap:10px; margin:4px 0 8px; font-size:14px; color:#f0e9da;}
+.bz-strength{font-size:12px; padding:2px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.4);}
+.bz-strength.s-q{background:rgba(95,224,207,.22); color:#bff3ea; border-color:rgba(95,224,207,.5);}
+.bz-strength.s-r{background:rgba(212,175,55,.22); color:#f0dca0; border-color:rgba(212,175,55,.5);}
+.bz-persona{font-size:13.5px; line-height:1.75; color:#ece5d6; margin:0 4px 12px; text-shadow:0 1px 6px rgba(0,0,0,.45);}
+.bz-xi{display:flex; flex-direction:column; gap:8px; margin:0 4px 12px;}
+.bz-xi-row{display:flex; align-items:center; gap:8px; font-size:13px;}
+.bz-k{color:#cdbf9a; flex:0 0 56px; font-size:12.5px;}
+.bz-tags{display:flex; gap:6px; flex-wrap:wrap;}
+.tag{font-size:12.5px; padding:2px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.4); color:#f0e9da;}
+.tag.fav{border-width:1px;}
+.tag.unf{color:#b9b2a2; border-color:rgba(255,255,255,.2);}
+.bz-advice{margin:4px; padding:12px; border-radius:14px; background:rgba(10,10,14,.42); border:1px solid rgba(255,255,255,.14);}
+.bz-ad-title{font-size:13.5px; color:#f3dca0; margin-bottom:8px; letter-spacing:.5px;}
+.bz-ad-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; font-size:13px; color:#ece5d6;}
+.bz-ad-grid b{color:#cdbf9a; font-weight:600; margin-right:4px;}
+.bz-ad-note{font-size:12.5px; line-height:1.7; color:#d8cdb2; margin-top:8px;}
+.bz-dl{margin-top:14px;}
